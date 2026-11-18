@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR" data-world="scent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Company Congelado — Eletrônicos, Roupas e Perfumes importados</title>
+<meta name="description" content="Três vitrines, uma casa. Eletrônicos, roupas e perfumes importados dos EUA e Paraguai. Envio para todo o Brasil, entrega em SP.">
+<meta name="theme-color" content="#3b0b20">
+<meta name="robots" content="noindex">
+<!-- Links dos produtos no WhatsApp usam o endereço onde a página estiver hospedada (automático).
+     Só preencha se precisar forçar um endereço, ex.: content="https://site-do-cris.com/company-congelado/" -->
+<meta name="cc-site" content="">
+<meta property="og:title" content="Company Congelado">
+<meta property="og:description" content="Eletrônicos, roupas e perfumes importados. Três vitrines, uma casa.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400;1,6..96,600&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Manrope:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400;1,6..96,600&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Manrope:wght@500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="cc.css?v=20261109">
+<script>
+  // abertura: ?intro=1 força, ?intro=0 pula, senão uma vez por sessão
+  (function () {
+    var q = new URLSearchParams(location.search).get("intro"), seen = false;
+    try { seen = sessionStorage.getItem("cc-intro") === "1"; } catch (e) {}
+    var deep = (location.hash || "").indexOf("/produto/") > -1; // link direto de produto pula a abertura
+    var on = q === "1" || (q !== "0" && !seen && !deep);
+    document.documentElement.classList.add(on ? "intro-on" : "intro-off");
+    var w = (location.hash || "").replace("#", "").split("/")[0];
+    var map = { eletronicos: "tech", roupas: "moda", perfumes: "scent" };
+    if (map[w]) document.documentElement.dataset.world = map[w];
+    // failsafe: se o JS falhar, a abertura some sozinha
+    setTimeout(function () { var i = document.getElementById("intro"); if (i && !window.__ccIntroDone) i.remove(); document.documentElement.classList.remove("intro-on"); }, 9000);
+  })();
+</script>
+<script defer src="lib/gsap.min.js"></script>
+<script defer src="sfx-vidro.js"></script>
+<script defer src="catalogo-novos.js?v=20261104"></script>
+<script defer src="catalogo-novos-1109.js?v=20261109"></script>
+<script defer src="cc.js?v=20261109"></script>
+</head>
+<body>
+
+<!-- ABERTURA -->
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro-frost"></div>
+  <svg class="intro-globe" viewBox="-110 -110 220 220" fill="none" stroke="currentColor" stroke-width="1.2">
+    <circle r="100" pathLength="1"/>
+    <ellipse rx="34" ry="100" pathLength="1"/>
+    <ellipse rx="68" ry="100" pathLength="1"/>
+    <line x1="0" y1="-100" x2="0" y2="100" pathLength="1"/>
+    <line x1="-100" y1="0" x2="100" y2="0" pathLength="1"/>
+    <ellipse rx="92" ry="22" cy="-45" pathLength="1"/>
+    <ellipse rx="92" ry="22" cy="45" pathLength="1"/>
+  </svg>
+  <div class="intro-word">
+    <div class="intro-company" aria-label="Company"><span>C</span><span>O</span><span>M</span><span>P</span><span>A</span><span>N</span><span>Y</span></div>
+    <div class="intro-congelado">CONGELADO</div>
+  </div>
+  <img class="intro-logo" src="img/logo.webp" alt="" width="360" height="199">
+  <div class="intro-slices">
+    <div class="slice s-scent"><span>Perfumes</span></div>
+    <div class="slice s-moda"><span>Roupas</span></div>
+    <div class="slice s-tech"><span>Eletrônicos</span></div>
+  </div>
+  <p class="intro-tag">Três universos. Uma Company.</p>
+  <p class="intro-hint">Toque para ouvir</p>
+  <button class="intro-skip" type="button">Pular</button>
+</div>
+
+<!-- cortina da troca de universo -->
+<div class="veil" aria-hidden="true"></div>
+
+<div class="concept-banner"><span class="pill">Conceito</span> Company Congelado · página por <b>Link Click</b></div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-world-go="scent" aria-label="Company Congelado — início">
+    <img src="img/logo.webp" alt="Company Congelado" width="360" height="199">
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-sound-toggle aria-label="Ligar som">
+      <svg class="i-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>
+      <svg class="i-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6" fill="none"/></svg>
+    </button>
+    <button class="icon-btn bag-btn" type="button" aria-label="Abrir sua lista de consulta" data-open-bag>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      <b class="bag-count" hidden>0</b>
+    </button>
+  </div>
+</header>
+
+<!-- abas: sempre no mesmo lugar, para o polegar -->
+<nav class="worlds" aria-label="Categorias">
+  <div class="worlds-track" role="tablist" aria-label="Escolha a vitrine">
+    <span class="worlds-pill" aria-hidden="true"></span>
+    <button role="tab" id="t-scent" aria-controls="p-scent" data-world-go="scent" type="button">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="5.5" y="9" width="13" height="12.5" rx="3"/><path d="M9.5 9V6.5h5V9M10.5 6.5V3.5h3v3"/></svg>
+      <span>Perfumes</span>
+    </button>
+    <button role="tab" id="t-moda" aria-controls="p-moda" data-world-go="moda" type="button">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M8.5 3.5 4 6l1.6 4 2.4-1V20.5h8V9l2.4 1L20 6l-4.5-2.5a3.5 3.5 0 0 1-7 0z"/></svg>
+      <span>Roupas</span>
+    </button>
+    <button role="tab" id="t-tech" aria-controls="p-tech" data-world-go="tech" type="button">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 5h3"/></svg>
+      <span>Eletrônicos</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ ELETRÔNICOS · Congelado Tech ============ -->
+<section class="panel" id="p-tech" role="tabpanel" aria-labelledby="t-tech" data-panel="tech" hidden>
+  <div class="tech-hero">
+    <div class="tech-glow" aria-hidden="true"></div>
+    <p class="tech-eyebrow rv">Congelado Tech</p>
+    <h1 class="tech-title rv">Tecnologia<br><span>importada.</span></h1>
+    <p class="tech-sub rv">iPhone, fones e eletrônicos. Dos EUA direto pra sua mão.</p>
+    <div class="tech-object" aria-hidden="true">
+      <div class="orbit o1"></div><div class="orbit o2"></div>
+      <img class="tech-phone" src="img/iphone-prata.webp" alt="" width="602" height="1240" loading="lazy" decoding="async">
+      <div class="tech-floor"></div>
+    </div>
+    <div class="tech-ctas rv">
+      <button class="btn-tech" type="button" data-scroll="#tech-vitrine">Ver aparelhos</button>
+      <button class="btn-tech ghost" type="button" data-add="tech-consulta">Consultar modelo</button>
+    </div>
+  </div>
+
+  <div class="tech-lens-block">
+    <div class="tech-head rv">
+      <h2>Chega mais perto.</h2>
+      <p>Arraste a lente de vidro sobre a foto.</p>
+    </div>
+    <lg-segmented class="tech-seg" value="duo" label="Escolha a foto">
+      <button type="button" value="duo">Lado a lado</button>
+      <button type="button" value="caixa">Na caixa</button>
+    </lg-segmented>
+    <div class="lens-stage">
+      <lg-lens class="tech-lens" width="150" height="150" radius="75" x="56" y="42" refraction="30">
+        <img class="lens-img" src="img/iphone-duo.webp" alt="Dois iPhones, um azul e um azul-claro, na mão" width="720" height="960" loading="lazy" decoding="async">
+      </lg-lens>
+      <span class="lens-tip" aria-hidden="true">Arraste</span>
+    </div>
+  </div>
+
+  <div class="tech-glass-block">
+    <div id="tech-bd" class="tech-bd" aria-hidden="true"></div>
+    <div class="tech-feats">
+      <lg-panel class="feat" radius="26" backdrop="#tech-bd"><div class="feat-in"><b>EUA·PY</b><span>Importação Estados Unidos e Paraguai</span></div></lg-panel>
+      <lg-panel class="feat" radius="26" backdrop="#tech-bd"><div class="feat-in"><b>+6</b><span>anos de mercado</span></div></lg-panel>
+      <lg-panel class="feat" radius="26" backdrop="#tech-bd"><div class="feat-in"><b>SP</b><span>Entrega em São Paulo</span></div></lg-panel>
+      <lg-panel class="feat" radius="26" backdrop="#tech-bd"><div class="feat-in"><b>BR</b><span>Correios pra todo o Brasil</span></div></lg-panel>
+    </div>
+  </div>
+
+  <div class="tech-vitrine" id="tech-vitrine">
+    <div class="tech-head rv"><h2>Na vitrine.</h2><p>Modelo, cor e condição: confirme no atendimento.</p></div>
+    <div class="tech-grid" data-grid="tech"></div>
+  </div>
+
+  <div class="tech-contact">
+    <div id="tech-bd2" class="tech-bd alt" aria-hidden="true"></div>
+    <lg-panel class="tech-contact-glass" radius="32" backdrop="#tech-bd2"><div class="tc-in rv">
+      <p class="tech-eyebrow">Sua próxima conexão</p>
+      <h2>Tem algo<br>em mente?</h2>
+      <p>Conte o que procura. A Company encontra com você.</p>
+      <a class="btn-tech" data-wa="Quero saber mais sobre os eletrônicos. Estou procurando:" href="https://wa.me/5511951143850" target="_blank" rel="noopener">Conversar com a Company</a>
+    </div></lg-panel>
+  </div>
+</section>
+
+<!-- ============ ROUPAS · minimal ============ -->
+<section class="panel" id="p-moda" role="tabpanel" aria-labelledby="t-moda" data-panel="moda" hidden>
+  <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="moda-wrap">
+    <header class="moda-head rv">
+      <p class="moda-kicker">Company Congelado · Roupas</p>
+      <h1 class="moda-title">Menos peça.<br>Mais presença.</h1>
+      <p class="moda-sub">Peças que dizem muito. Sem precisar de muito.</p>
+    </header>
+
+    <div class="moda-cats rv" role="group" aria-label="Tipo de peça">
+      <button class="cat" type="button" data-cat="polo" aria-pressed="true"><span class="cat-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M8.5 3.5 4 6l1.6 4 2.4-1V20.5h8V9l2.4 1L20 6l-4.5-2.5L12 7z"/><path d="M12 7v4"/></svg></span>Polo</button>
+      <button class="cat" type="button" data-cat="sport" aria-pressed="false"><span class="cat-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M8.5 3.5 4 6l1.6 4 2.4-1V20.5h8V9l2.4 1L20 6l-4.5-2.5L12 7z"/><path d="M9 3.6 12 7l3-3.4"/><path d="M5 8.2l2.6-1.1M19 8.2l-2.6-1.1"/></svg></span>Sport</button>
+      <button class="cat" type="button" data-cat="camiseta" aria-pressed="false"><span class="cat-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 3.5 4 6l1.6 4 2.4-1V20.5h8V9l2.4 1L20 6l-5-2.5a3 3 0 0 1-6 0z"/></svg></span>Camiseta</button>
+      <button class="cat" type="button" data-cat="bermuda" aria-pressed="false"><span class="cat-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5.5 4h13l1.5 14h-6.5L12 10l-1.5 8H4z"/><path d="M5.5 7h13"/></svg></span>Bermuda</button>
+      <button class="cat" type="button" data-cat="conjunto" aria-pressed="false"><span class="cat-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h10l2 6-3 1v3H8v-3L5 9z"/><path d="M8 13l-1 8h4l1-5 1 5h4l-1-8"/></svg></span>Conjunto</button>
+      <button class="cat" type="button" data-cat="bone" aria-pressed="false"><span class="cat-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15a8 8 0 0 1 16 0z"/><path d="M4 15h17.5c.5 0 .5 1.6-1 1.6H4"/><path d="M12 7V5.5"/></svg></span>Boné</button>
+      <button class="cat" type="button" data-cat="chinelo" aria-pressed="false"><span class="cat-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6 8c0-3 2.5-4.5 6-4.5s6 1.5 6 4.5v11a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19z"/><path d="M6 10.5h12"/></svg></span>Chinelo</button>
+    </div>
+
+    <article class="stage-card rv" aria-live="polite">
+      <div class="stage-top">
+        <div>
+          <p class="stage-cat">Polo</p>
+          <h2 class="stage-name">Polo piquet</h2>
+          <p class="stage-desc">Gola listrada e jacaré bordado. A peça da foto, em quatro cores.</p>
+        </div>
+        <p class="stage-note">Tamanhos<br>sob consulta</p>
+      </div>
+      <div class="stage">
+        <div class="stage-ring" aria-hidden="true"><i class="knob"></i></div>
+        <button class="stage-zoom" type="button" data-ficha-stage aria-label="Ver detalhes da peça">+</button>
+        <img class="stage-img" src="img/cut-polo-vermelha.webp" alt="Polo vermelha com gola listrada, com a dobrada ao lado" width="620" height="665" loading="lazy" decoding="async">
+        <div class="stage-shadow" aria-hidden="true"></div>
+      </div>
+      <div class="stage-foot">
+        <div class="swatches" role="radiogroup" aria-label="Cor"></div>
+        <p class="stage-var">Vermelha</p>
+      </div>
+      <div class="stage-btns">
+        <button class="btn-moda ghost" type="button" data-scroll="#moda-arara">Ver arara</button>
+        <button class="btn-moda" type="button" data-add-stage>Quero essa</button>
+      </div>
+    </article>
+
+    <div class="moda-editorial">
+      <figure class="ed-a rv"><img src="img/lacoste-detalhe.webp" alt="Detalhe da faixa dourada escrita LACOSTE no conjunto" width="720" height="900" loading="lazy" decoding="async"></figure>
+      <div class="ed-text rv">
+        <p class="moda-kicker">Detalhe</p>
+        <p class="ed-quote">O acabamento fala antes de você.</p>
+      </div>
+      <figure class="ed-b rv"><img src="img/calca-detalhe.webp" alt="Calça preta com cordão branco e jacaré bordado" width="720" height="900" loading="lazy" decoding="async"></figure>
+    </div>
+
+    <div class="moda-arara" id="moda-arara">
+      <div class="arara-head rv"><h2>Arara completa</h2><span class="arara-n"></span></div>
+      <div class="arara-filtros rv" role="group" aria-label="Filtrar a arara">
+        <button type="button" data-filtro="all" aria-pressed="true">Tudo</button>
+        <button type="button" data-filtro="polo" aria-pressed="false">Polos</button>
+        <button type="button" data-filtro="camiseta" aria-pressed="false">Camisetas</button>
+        <button type="button" data-filtro="bermuda" aria-pressed="false">Bermudas</button>
+        <button type="button" data-filtro="conjunto" aria-pressed="false">Conjuntos</button>
+        <button type="button" data-filtro="acessorio" aria-pressed="false">Acessórios</button>
+      </div>
+      <div class="moda-grid" data-grid="moda"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERFUMES · Congelado Scent ============ -->
+<section class="panel" id="p-scent" role="tabpanel" aria-labelledby="t-scent" data-panel="scent">
+  <div class="scent-hero">
+    <img class="scent-bg" src="img/rabanne-vitrine.webp" alt="" width="900" height="1125" fetchpriority="high" decoding="async">
+    <canvas class="smoke" aria-hidden="true"></canvas>
+    <div class="scent-copy">
+      <p class="scent-kicker rv">Congelado Scent</p>
+      <h1 class="scent-title"><span class="rv">O rastro</span><em class="rv">fica.</em></h1>
+      <p class="scent-sub rv">Perfumes importados. Presença em cada borrifada.</p>
+      <button class="btn-scent rv" type="button" data-scroll="#scent-galeria">Entrar na boutique</button>
+    </div>
+  </div>
+
+  <div class="scent-ribbon" aria-hidden="true"><div class="ribbon-in">
+    <span>Presença</span><i>✦</i><em>elegância</em><i>✦</i><span>Personalidade</span><i>✦</i><em>rastro</em><i>✦</i><span>Presença</span><i>✦</i><em>elegância</em><i>✦</i><span>Personalidade</span><i>✦</i><em>rastro</em><i>✦</i>
+  </div></div>
+
+  <div class="scent-destaque">
+    <div class="destaque-copy">
+      <p class="scent-kicker rv">Invisível. Inesquecível.</p>
+      <h2 class="rv">Deixe sua<br><em>presença.</em></h2>
+    </div>
+    <div class="destaque-stage" data-spray data-stage-spray data-oy=".1">
+      <div class="d-ring r1" aria-hidden="true"></div><div class="d-ring r2" aria-hidden="true"></div>
+      <img class="d-bottle" src="img/scandal-cut.webp" alt="Frasco Scandal, de Jean Paul Gaultier, recortado da foto da Company" width="601" height="659" loading="lazy" decoding="async">
+      <div class="d-pedestal" aria-hidden="true"><span>Scandal<small>Jean Paul Gaultier</small></span></div>
+      <span class="arch-hold">Segure o frasco</span>
+    </div>
+    <p class="destaque-sub rv">Algumas escolhas ficam na pele. Outras, na memória.</p>
+  </div>
+
+  <div class="scent-galeria" id="scent-galeria">
+    <header class="scent-head rv">
+      <p class="scent-kicker">A prateleira</p>
+      <h2>Segure o frasco.<br><em>Sinta a borrifada.</em></h2>
+    </header>
+    <div class="arches" data-grid="scent"></div>
+  </div>
+
+  <div class="scent-galeria scent-brand" id="scent-brand">
+    <header class="scent-head rv">
+      <p class="scent-kicker">Brand Collection</p>
+      <h2>25 ml.<br><em>Vai no bolso.</em></h2>
+    </header>
+    <div class="arches" data-grid="brand"></div>
+  </div>
+
+  <div class="scent-ritual">
+    <span class="ritual-star rv" aria-hidden="true">✦</span>
+    <p class="scent-kicker rv">Seu momento. Sua fragrância.</p>
+    <h2 class="rv">Qual é o seu<br><em>próximo momento?</em></h2>
+    <p class="ritual-sub rv">Escolha uma intenção. A Company ajuda a encontrar o perfume.</p>
+    <div class="moods rv" role="group" aria-label="Intenção">
+      <button type="button" data-mood="um perfume para o dia a dia">Um novo dia</button>
+      <button type="button" data-mood="um perfume para uma ocasião especial">Uma noite especial</button>
+      <button type="button" data-mood="um perfume para presentear">Um presente</button>
+    </div>
+    <p class="mood-answer" aria-live="polite" hidden></p>
+  </div>
+
+  <div class="scent-acervo">
+    <figure class="acervo-img rv"><img src="img/acervo.webp" alt="Mesa com vários perfumes, body splash e cremes importados" width="720" height="900" loading="lazy" decoding="async"></figure>
+    <div class="acervo-copy">
+      <p class="scent-kicker rv">Tem mais na prateleira</p>
+      <h2 class="rv">Marcas que já passaram<br>pelo nosso perfil.</h2>
+      <ul class="marcas rv">
+        <li>Rabanne</li><li>Carolina Herrera</li><li>Chanel</li><li>Jean Paul Gaultier</li><li>Mugler</li><li>Victoria’s Secret</li><li>Animale</li><li>Lacoste</li><li>Jacques Bogart</li><li>Prada</li><li>Dior</li><li>Miniaturas Brand</li>
+      </ul>
+      <p class="acervo-note rv">Disponibilidade e versão mudam toda semana. Pergunte pelo seu.</p>
+      <button class="btn-scent rv" type="button" data-add="scent-consulta">Perguntar por outro perfume</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img class="foot-logo" src="img/logo.webp" alt="Company Congelado" width="360" height="199" loading="lazy">
+  <p class="foot-tag">Três universos.<br>Uma Company.</p>
+  <p class="foot-line">Importações · E-commerce · EUA e Paraguai · +6 anos de experiência</p>
+  <p class="foot-line">De São Paulo para todo o Brasil · valores e disponibilidade no WhatsApp</p>
+  <div class="foot-ctas">
+    <a class="foot-btn" href="https://wa.me/5511951143850?text=Ol%C3%A1%2C%20Company%20Congelado!%20Vim%20pela%20p%C3%A1gina." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="foot-btn ghost" href="https://www.instagram.com/company_congelad0/" target="_blank" rel="noopener">@company_congelad0</a>
+    <a class="foot-btn ghost" href="https://companycongelado.kyte.site/pt-BR" target="_blank" rel="noopener">Catálogo oficial</a>
+  </div>
+  <a class="sig" href="https://phlinkclick.shop" target="_blank" rel="noopener">Feito com <b>LINK CLICK</b> · PH &amp; Cri.Criador ↗</a>
+</footer>
+
+<!-- lista de consulta (junta itens das três vitrines) -->
+<dialog class="bag" aria-labelledby="bag-title">
+  <div class="bag-in">
+    <header class="bag-head">
+      <h2 id="bag-title">Sua lista</h2>
+      <button class="icon-btn" type="button" data-close-bag aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <p class="bag-sub">Monte a lista nas três vitrines. O WhatsApp abre com tudo escrito.</p>
+    <ul class="bag-list"></ul>
+    <p class="bag-empty">Nada por aqui ainda. Toque em <b>+</b> em qualquer produto.</p>
+    <div class="bag-ctas">
+      <button class="bag-send" type="button" data-send>Enviar lista no WhatsApp</button>
+      <a class="bag-alt" href="https://ig.me/m/company_congelad0" target="_blank" rel="noopener">Prefiro chamar no Direct</a>
+      <button class="bag-clear" type="button" data-clear hidden>Limpar lista</button>
+    </div>
+    <p class="bag-status" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<!-- ficha do produto (qualquer vitrine) -->
+<dialog class="ficha" aria-labelledby="ficha-nome">
+  <button class="icon-btn ficha-x" type="button" data-close-ficha aria-label="Fechar produto">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="ficha-in">
+    <div class="ficha-gallery">
+      <figure class="ficha-foto">
+        <img alt="" width="720" height="900" decoding="async">
+        <div class="ficha-gallery-nav" hidden>
+          <button type="button" data-photo-step="-1" aria-label="Foto anterior">‹</button>
+          <span class="ficha-photo-count" role="status" aria-live="polite"></span>
+          <button type="button" data-photo-step="1" aria-label="Próxima foto">›</button>
+        </div>
+      </figure>
+      <div class="ficha-thumbs" role="group" aria-label="Fotos do produto" hidden></div>
+    </div>
+    <div class="ficha-copy">
+      <p class="ficha-mundo"></p>
+      <h2 id="ficha-nome"></h2>
+      <p class="ficha-desc"></p>
+      <p class="ficha-nota"></p>
+      <div class="ficha-ctas">
+        <a class="ficha-wa" href="https://wa.me/5511951143850" target="_blank" rel="noopener">Quero saber mais</a>
+        <button class="ficha-add" type="button" data-add="">Adicionar à lista</button>
+      </div>
+      <p class="ficha-fonte">Fotografia da Company Congelado. Valores e condições no atendimento.</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+  // vidro líquido entra depois que a navegação já funciona; se falhar, a página segue
+  const go = () => import("./lib/components.js").then(() => document.documentElement.classList.add("lg-ready")).catch(() => {});
+  if (document.readyState === "complete") setTimeout(go, 200); else addEventListener("load", () => setTimeout(go, 200));
+</script>
+</body>
+</html>

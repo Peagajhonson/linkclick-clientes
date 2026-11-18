@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0807" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Brasa and Burguer · Hambúrguer feito como churrasco</title>
+    <meta name="description" content="Brasa and Burguer, Francisco Morato: hambúrguer Angus 180 g feito na brasa da parrilla. Monte o seu, veja o cardápio e peça. Quarta a domingo, 19h às 23h." />
+    <meta property="og:title" content="Brasa and Burguer · Monte o seu Brasa" />
+    <meta property="og:description" content="Hambúrguer feito na parrilla como churrasco. Francisco Morato, quarta a domingo das 19h às 23h." />
+    <meta property="og:image" content="img/og.jpg" />
+    <link rel="icon" type="image/png" href="img/icon-64.png" />
+    <link rel="apple-touch-icon" href="img/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- fontes sem bloquear: o CSS do Google lento não pode segurar os scripts (abertura e montador) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" /></noscript>
+    <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="img/logo.webp" />
+    <script src="../../qualidade.js"></script>
+    <link rel="stylesheet" href="brasa.css" />
+    <!-- Abertura uma vez por sessão; ?intro=1 força, ?intro=0 pula. Some sozinha em 9 s se o JS falhar. -->
+    <script>window.__brasaFailsafe=0;try{var q=new URLSearchParams(location.search).get("intro");if(q==="1"||(q!=="0"&&!sessionStorage.getItem("brasa-intro"))){document.documentElement.classList.add("intro-on");window.__brasaFailsafe=setTimeout(function(){document.documentElement.classList.remove("intro-on")},9000)}}catch(e){}</script>
+    <script src="../../vendor/gsap.min.js" defer></script>
+    <script src="../../vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../../vendor/SplitText.min.js" defer></script>
+    <script src="sfx-brasa.js" defer></script>
+    <script src="ingredientes.js" defer></script>
+    <script src="montador.js" defer></script>
+    <script src="brasa.js" defer></script>
+  </head>
+  <body>
+    <!-- ============ ABERTURA: a brasa acende e o logo se monta ============ -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <canvas class="embers" id="intro-embers"></canvas>
+      <svg class="intro-grill" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path pathLength="1" d="M-5 62H105" /><path pathLength="1" d="M-5 70H105" /><path pathLength="1" d="M-5 78H105" /><path pathLength="1" d="M-5 86H105" /><path pathLength="1" d="M-5 94H105" />
+      </svg>
+      <div class="intro-glow"></div>
+      <div class="intro-center">
+        <div class="intro-logo">
+          <svg class="logo-vec" id="logo-vec" viewBox="0 0 400 400">
+            <circle class="lv-disc" cx="200" cy="200" r="186" fill="#0b0908" />
+            <circle class="lv-ring" pathLength="1" cx="200" cy="200" r="186" fill="none" stroke="url(#g-ring)" stroke-width="13" transform="rotate(-90 200 200)" />
+            <g class="lv-spat lv-spat-l">
+              <path d="M112 330V206" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+              <path d="M94 118h36l-3 86q0 6-6 6h-18q-6 0-6-6z" fill="#fff" />
+              <path d="M104 132v58M112 132v58M120 132v58" stroke="#0b0908" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <g class="lv-spat lv-spat-r">
+              <path d="M288 330V206" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+              <path d="M270 118h36l-3 86q0 6-6 6h-18q-6 0-6-6z" fill="#fff" />
+              <path d="M280 132v58M288 132v58M296 132v58" stroke="#0b0908" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <g class="lv-flame">
+              <path d="M128 214c-14-34 2-56-4-90 22 18 26 40 34 32-8-30 6-58 2-86 26 26 32 60 30 72 8-22 16-42 10-66 26 22 36 54 26 76 10-10 20-26 18-46 24 28 34 70 30 108z" fill="url(#g-flame)" stroke="#8a0e00" stroke-width="4" stroke-linejoin="round" />
+              <path d="M152 214c-6-20 4-34 2-52 12 10 16 24 20 20-2-18 4-34 4-50 14 16 18 36 16 46 6-12 10-24 8-38 14 14 20 32 14 46 6-6 12-14 12-26 12 18 16 40 14 54z" fill="url(#g-flame-in)" opacity=".9" />
+            </g>
+            <g class="lv-burger">
+              <path class="lv-b4" d="M146 254h108q0 14-14 14h-26l-14 16-14-16h-26q-14 0-14-14z" fill="#fff" />
+              <rect class="lv-b3" x="146" y="236" width="108" height="12" rx="6" fill="#fff" />
+              <path class="lv-b2" pathLength="1" d="M146 224q9-8 18 0t18 0 18 0 18 0 18 0 18 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+              <path class="lv-b1" d="M146 214q0-48 54-48t54 48z" fill="#fff" />
+            </g>
+            <g class="lv-word" font-family="Anton, Impact, sans-serif" font-size="66" fill="#fff" text-anchor="middle">
+              <text x="139" y="334">B</text><text x="170" y="334">R</text><text x="201" y="334">A</text><text x="232" y="334">S</text><text x="263" y="334">A</text>
+            </g>
+            <clipPath id="lv-script-clip"><rect class="lv-script-rect" x="140" y="336" width="0" height="34" /></clipPath>
+            <text class="lv-script" clip-path="url(#lv-script-clip)" x="200" y="360" text-anchor="middle" font-family="'Kaushan Script', cursive" font-size="21" fill="#fff">and Burguer</text>
+          </svg>
+          <img class="logo-real" src="img/logo.webp" alt="" width="320" height="320" />
+        </div>
+        <p class="intro-tag" id="intro-tag">Hambúrguer feito <em>como churrasco.</em></p>
+      </div>
+      <div class="burn-band" id="burn-band"></div>
+      <p class="intro-hint" id="intro-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 9a4 4 0 0 1 0 6" /></svg> Toque para ouvir a brasa</p>
+      <button class="intro-skip" id="intro-skip" type="button">Pular</button>
+    </div>
+
+    <a class="skip-link" href="#monte">Pular para o Monte o seu</a>
+    <aside class="concept-banner" aria-label="Página conceito"><span>Conceito</span><em class="cb-long">Apresentação visual ·</em> Brasa and Burguer · <b>Link Click</b></aside>
+
+    <header class="top">
+      <a class="brand" href="#inicio" aria-label="Brasa and Burguer, início">
+        <img src="img/logo.webp" alt="" width="40" height="40" />
+        <span>BRASA <i>and Burguer</i></span>
+      </a>
+      <button class="icon-btn sound-btn" type="button" data-sound-toggle>
+        <svg class="s-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+        <svg class="s-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="m17 9 5 6m0-6-5 6" /></svg>
+      </button>
+      <a class="btn btn-fire btn-sm" data-pedir href="https://shop.beetech.com.br/brasaandburguer" target="_blank" rel="noopener">Pedir</a>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero wrap" id="inicio">
+        <canvas class="embers hero-embers" id="hero-embers" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="eyebrow" data-rise><i class="dot" aria-hidden="true"></i> Parrilla · Francisco Morato</p>
+          <h1 class="hero-title" data-lines>Hambúrguer feito <em>como churrasco.</em></h1>
+          <p class="hero-sub" data-rise>Angus 180 g na brasa da parrilla. Sem frescura. Forjado no fogo.</p>
+          <div class="hero-cta" data-rise>
+            <a class="btn btn-fire" href="#monte">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.6.7-2.7 1.5-3.5.2 1.6 1 2.4 1.8 2.6C11 8 11.6 5.4 12 3z" /><path d="M6 15c0 3.3 2.7 6 6 6s6-2.7 6-6" /></svg>
+              Monte o seu
+            </a>
+            <a class="btn btn-ghost" data-pedir href="https://shop.beetech.com.br/brasaandburguer" target="_blank" rel="noopener">Pedir agora</a>
+            <a class="btn btn-ghost" href="#como-chegar">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              Como chegar
+            </a>
+          </div>
+        </div>
+        <figure class="hero-photo build" id="hero-photo">
+          <svg class="b-outline" aria-hidden="true"><rect pathLength="1" /></svg>
+          <div class="ph">
+            <img src="img/hero.webp" alt="Brasa Pulled Pork Burguer: brioche com gergelim, angus, queijo, bacon e pulled pork" width="720" height="960" fetchpriority="high" />
+            <span class="scan" aria-hidden="true"></span>
+          </div>
+          <span class="sticker st-1" id="status-sticker"><i class="live" aria-hidden="true"></i><span id="status-txt">Qua a dom · 19h às 23h</span></span>
+          <span class="sticker st-2">Angus <b>180 g</b></span>
+          <span class="sticker st-3"><b>★ 5.0</b> no cardápio online</span>
+          <figcaption>Brasa Pulled Pork Burguer · <b>R$ 55,00</b></figcaption>
+        </figure>
+      </section>
+
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon-track"><span>Forjado no fogo</span><i></i><span>Cria de Morato</span><i></i><span>Sem frescura</span><i></i><span>Feito na parrilla</span><i></i><span>Forjado no fogo</span><i></i><span>Cria de Morato</span><i></i><span>Sem frescura</span><i></i><span>Feito na parrilla</span><i></i></div>
+      </div>
+
+      <!-- ============ MONTE O SEU BRASA ============ -->
+      <section class="monte" id="monte" aria-labelledby="monte-title">
+        <div class="wrap monte-head">
+          <p class="eyebrow" data-rise><span class="num">01</span> Monte o seu</p>
+          <h2 class="sec-title" id="monte-title" data-lines>Monte o seu <em>Brasa.</em></h2>
+          <p class="sec-sub" data-rise>Gire, toque, empilhe. A gente te diz qual é do cardápio.</p>
+        </div>
+
+        <div class="wrap monte-grid">
+          <div class="monte-stage-col">
+            <div class="stage" id="stage">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="chips paes" id="paes" role="group" aria-label="Escolha o pão">
+                <span class="chip-pill" aria-hidden="true"></span>
+                <button type="button" data-pao="brioche" aria-pressed="true">Brioche</button>
+                <button type="button" data-pao="gergelim" aria-pressed="false">Gergelim</button>
+                <button type="button" data-pao="tradicional" aria-pressed="false">Tradicional</button>
+              </div>
+              <svg class="board" viewBox="0 0 340 120" aria-hidden="true">
+                <ellipse cx="170" cy="100" rx="160" ry="16" fill="#000" opacity=".55" />
+                <path d="M14 70q0-10 12-12l288-6q12 0 12 12l-2 18q-1 10-12 10L28 98q-12 0-13-10z" fill="#5a3418" />
+                <path d="M14 66q0-10 12-12l288-6q12 0 12 12l-2 14q-1 10-12 10L28 92q-12 0-13-10z" fill="url(#g-wood)" />
+                <path d="M40 66q120-6 250-4M60 76q110-4 230-3M36 84q120-4 260-6" stroke="#8a5428" stroke-width="1.2" fill="none" opacity=".6" />
+                <path d="M70 52l200-6 18 30-210 8z" fill="#d9b98c" opacity=".92" />
+                <path d="M92 58l160-5M96 66l166-5M84 74l184-6" stroke="#b08a5a" stroke-width=".8" opacity=".5" />
+                <text x="176" y="70" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11" fill="#7a4a24" opacity=".55" transform="rotate(-2 176 70)" letter-spacing="2">BRASA AND BURGUER</text>
+              </svg>
+              <div class="stack" id="stack"></div>
+              <div class="bits" id="bits" aria-hidden="true"></div>
+              <p class="stage-hint" id="stage-hint">Toque num ingrediente <span aria-hidden="true">↓</span></p>
+            </div>
+
+            <!-- anel 3D de ingredientes -->
+            <div class="ring-wrap">
+              <button class="icon-btn ring-arrow ring-prev" type="button" id="ring-prev" aria-label="Ingrediente anterior"><svg viewBox="0 0 24 24" width="20" height="20"><path d="m15 6-6 6 6 6" /></svg></button>
+              <div class="ring-stage" id="ring-stage" tabindex="0" role="listbox" aria-label="Ingredientes: arraste para girar, toque para adicionar">
+                <div class="ring" id="ring"></div>
+              </div>
+              <button class="icon-btn ring-arrow ring-next" type="button" id="ring-next" aria-label="Próximo ingrediente"><svg viewBox="0 0 24 24" width="20" height="20"><path d="m9 6 6 6-6 6" /></svg></button>
+            </div>
+            <button class="btn btn-fire btn-add" type="button" id="btn-add"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>Colocar <b id="ring-name">Angus 180 g</b></span></button>
+          </div>
+
+          <div class="monte-side">
+            <div class="comanda build" id="comanda" aria-live="polite">
+              <svg class="b-outline" aria-hidden="true"><rect pathLength="1" /></svg>
+              <div class="cmd-top"><span>Comanda</span><span class="cmd-n" id="cmd-n">0 camadas</span></div>
+              <p class="cmd-label" id="cmd-label">Comece pela carne.</p>
+              <p class="cmd-name" id="cmd-name">Toque no Angus 180 g</p>
+              <p class="cmd-price" id="cmd-price" hidden><span id="cmd-price-v">R$ 0,00</span><small id="cmd-price-note"></small></p>
+              <p class="cmd-diff" id="cmd-diff"></p>
+              <span class="cmd-stamp" id="cmd-stamp" aria-hidden="true">Na brasa</span>
+              <div class="cmd-mine" id="cmd-mine" aria-label="Sua montagem"></div>
+              <div class="cmd-actions">
+                <a class="btn btn-fire btn-order" id="btn-order" href="https://shop.beetech.com.br/brasaandburguer" target="_blank" rel="noopener">Pedir no cardápio online</a>
+                <div class="cmd-row">
+                  <button class="btn btn-ghost btn-sm" type="button" id="btn-copy">Copiar pedido</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="btn-undo">Desfazer</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="btn-clear">Limpar</button>
+                </div>
+              </div>
+            </div>
+            <div class="presets">
+              <p class="presets-t">Ou veja um do cardápio se montar sozinho:</p>
+              <div class="presets-row" id="presets"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CARDÁPIO ============ -->
+      <section class="menu" id="cardapio" aria-labelledby="menu-title">
+        <div class="wrap">
+          <p class="eyebrow" data-rise><span class="num">02</span> Cardápio</p>
+          <h2 class="sec-title" id="menu-title" data-lines>Tudo na <em>brasa.</em></h2>
+          <p class="sec-sub" data-rise>Preços do cardápio online da casa. Entrega e retirada.</p>
+          <div class="chips menu-chips" id="menu-chips" role="group" aria-label="Categorias do cardápio" data-rise>
+            <span class="chip-pill" aria-hidden="true"></span>
+            <button type="button" data-cat="burgers" aria-pressed="true">Burgers</button>
+            <button type="button" data-cat="porcoes" aria-pressed="false">Porções</button>
+            <button type="button" data-cat="combos" aria-pressed="false">Combos</button>
+            <button type="button" data-cat="bebidas" aria-pressed="false">Bebidas</button>
+            <button type="button" data-cat="sobremesa" aria-pressed="false">Sobremesa</button>
+          </div>
+        </div>
+        <div class="rail" id="menu-rail" tabindex="0" aria-label="Burgers"></div>
+        <div class="wrap"><div class="menu-list" id="menu-list" hidden></div></div>
+        <p class="rail-hint wrap" id="rail-hint" aria-hidden="true">Arraste para ver mais <span>→</span></p>
+      </section>
+
+      <!-- ============ PARRILLA ============ -->
+      <section class="parrilla wrap" id="parrilla" aria-labelledby="parr-title">
+        <div class="parr-media build">
+          <svg class="b-outline" aria-hidden="true"><rect pathLength="1" /></svg>
+          <div class="ph">
+            <video id="parr-video" src="img/parrilla.mp4" poster="img/parrilla-poster.webp" muted loop playsinline preload="none" aria-label="Carne Angus grelhando na brasa da parrilla"></video>
+            <span class="scan" aria-hidden="true"></span>
+          </div>
+          <span class="sticker st-video"><i class="live" aria-hidden="true"></i>Na parrilla</span>
+        </div>
+        <div class="parr-copy">
+          <p class="eyebrow" data-rise><span class="num">03</span> Na parrilla</p>
+          <h2 class="parr-quote" id="parr-title" data-words>Hambúrguer de verdade, feito com carne de verdade, feito na brasa de verdade, <em>feito por quem ama o fogo.</em></h2>
+          <ul class="pillars">
+            <li data-rise><b>Angus 180 g</b><span>grelhado na brasa da parrilla</span></li>
+            <li data-rise><b>Lenha frutífera</b><span>no pulled pork defumado e desfiado</span></li>
+            <li data-rise><b>Pão selado</b><span>na manteiga, na hora</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ CRIA DE MORATO ============ -->
+      <section class="cria wrap" id="cria" aria-labelledby="cria-title">
+        <div class="cria-photos">
+          <figure class="cria-photo build">
+            <svg class="b-outline" aria-hidden="true"><rect pathLength="1" /></svg>
+            <div class="ph"><img src="img/balcao.webp" alt="O parrilleiro servindo um burger no balcão do Brasa, com o neon de hambúrguer na parede" width="720" height="960" loading="lazy" decoding="async" /><span class="scan"></span></div>
+          </figure>
+          <figure class="polaroid" id="polaroid">
+            <img src="img/dono-crianca.webp" alt="Foto antiga do dono do Brasa quando criança, de camisa e gravata" width="640" height="800" loading="lazy" decoding="async" />
+            <figcaption>“Esse é o dono da empresa e o que erra o ponto do seu hambúrguer.”</figcaption>
+          </figure>
+        </div>
+        <div class="cria-copy">
+          <p class="eyebrow" data-rise><span class="num">04</span> A casa</p>
+          <h2 class="sec-title" id="cria-title" data-lines>Cria de <em>Morato.</em></h2>
+          <blockquote class="cria-quote" data-words>“O Brasa nasceu em Morato e vai crescer em Morato. Sou cria de Morato, e acredito muito nessa cidade e nas pessoas que aqui vivem.”</blockquote>
+          <p class="cria-text" data-rise>Ambiente simples, sem frescura e sem fru-fru, mas forjado no fogo. Sejam bem-vindos à nossa terapia.</p>
+          <a class="link-ig big" href="https://www.instagram.com/brasaandburguer/" target="_blank" rel="noopener" data-rise>@brasaandburguer <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <!-- ============ VITRINE ============ -->
+      <section class="works wrap" id="vitrine" aria-labelledby="works-title">
+        <div class="works-head">
+          <div>
+            <p class="eyebrow" data-rise><span class="num">05</span> Do feed</p>
+            <h2 class="sec-title" id="works-title" data-lines>Dá fome <em>só de ver.</em></h2>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Filtrar">
+            <span class="chip-pill" aria-hidden="true"></span>
+            <button type="button" data-f="all" aria-pressed="true">Tudo</button>
+            <button type="button" data-f="burgers" aria-pressed="false">Burgers</button>
+            <button type="button" data-f="parrilla" aria-pressed="false">Parrilla</button>
+            <button type="button" data-f="casa" aria-pressed="false">A casa</button>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- ============ COMO CHEGAR ============ -->
+      <section class="visit wrap" id="como-chegar" aria-labelledby="visit-title">
+        <div class="visit-copy">
+          <p class="eyebrow" data-rise><span class="num">06</span> Como chegar</p>
+          <h2 class="sec-title" id="visit-title" data-lines>Cola no <em>Brasinha.</em></h2>
+          <address class="addr build" data-rise>
+            <svg class="b-outline" aria-hidden="true"><rect pathLength="1" /></svg>
+            <svg class="addr-pin" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            <span><b>Rua Reinaldo Porchat, 448</b>Jd. Prof. Francisco Morato · Francisco Morato, SP</span>
+          </address>
+          <ul class="hours" data-rise>
+            <li><b>Quarta a domingo</b><span>19h às 23h</span></li>
+            <li><b>Entrega e retirada</b><span>pelo cardápio online</span></li>
+            <li><b>Telefone</b><span><a href="tel:+551140406596">(11) 4040-6596</a></span></li>
+          </ul>
+          <div class="visit-cta" data-rise>
+            <a class="btn btn-fire" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Reinaldo%20Porchat%2C%20448%2C%20Francisco%20Morato%20-%20SP" target="_blank" rel="noopener">Abrir rota no Maps</a>
+            <a class="btn btn-ghost" href="https://waze.com/ul?q=Rua%20Reinaldo%20Porchat%2C%20448%2C%20Francisco%20Morato&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+            <a class="btn btn-ghost" href="tel:+551140406596">Ligar</a>
+            <button class="btn btn-ghost" type="button" id="copy-addr">Copiar endereço</button>
+          </div>
+        </div>
+        <div class="map build" data-rise>
+          <svg class="b-outline" aria-hidden="true"><rect pathLength="1" /></svg>
+          <iframe title="Mapa do Brasa and Burguer: Rua Reinaldo Porchat, 448, Francisco Morato" src="https://maps.google.com/maps?q=Rua%20Reinaldo%20Porchat%2C%20448%2C%20Francisco%20Morato%20-%20SP&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="final wrap" id="contato" aria-labelledby="final-title">
+        <canvas class="embers final-embers" id="final-embers" aria-hidden="true"></canvas>
+        <img class="final-logo" src="img/logo.webp" alt="" width="120" height="120" loading="lazy" />
+        <h2 class="final-title" id="final-title" data-lines>Hoje tem <em>Brasa.</em></h2>
+        <p class="final-sub" data-rise>Porque ninguém começa dieta numa quarta. Nem quinta. Nem sexta. Nem sábado. Nem domingo.</p>
+        <div class="final-cta" data-rise>
+          <a class="btn btn-fire btn-lg" data-pedir href="https://shop.beetech.com.br/brasaandburguer" target="_blank" rel="noopener">Pedir agora</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.instagram.com/brasaandburguer/" target="_blank" rel="noopener">Seguir @brasaandburguer</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <img src="img/logo.webp" alt="" width="44" height="44" loading="lazy" />
+      <p><b>Brasa and Burguer</b> · Francisco Morato</p>
+      <p class="foot-small">Rua Reinaldo Porchat, 448 · (11) 4040-6596 · Quarta a domingo, 19h às 23h</p>
+      <a class="linkclick" href="https://phlinkclick.shop/" target="_blank" rel="noopener">Feito com <strong>LINK CLICK</strong> · PH &amp; Cri.Criador <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+      <button class="icon-btn lb-close" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" width="22" height="22"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+      <figure><img id="lb-img" alt="" /><figcaption><p id="lb-cap"></p><a class="btn btn-fire btn-sm" id="lb-link" href="#" target="_blank" rel="noopener">Ver no Instagram</a></figcaption></figure>
+    </dialog>
+  </body>
+</html>

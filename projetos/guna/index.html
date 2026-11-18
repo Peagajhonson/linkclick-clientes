@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Guna Hamburgueria · Monte o seu, veja na mesa</title>
+    <meta name="description" content="Guna: cada camada do burger, à vista. Monte o seu com preço oficial na hora e veja qualquer item na sua mesa em tamanho real (AR)." />
+    <meta name="theme-color" content="#0A0A0C" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Guna · Monte, veja na mesa, pede" />
+    <meta property="og:description" content="Cardápio vivo: burger camada por camada, preço na hora e AR em tamanho real." />
+    <meta property="og:image" content="img/og.jpg" />
+    <link rel="icon" type="image/png" href="img/icon-64.png" />
+    <link rel="apple-touch-icon" href="img/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,800..900&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <link rel="preload" as="image" href="img/ing/pao_top.webp" />
+    <link rel="preload" as="image" href="img/ing/carne.webp" />
+    <link rel="stylesheet" href="guna.css" />
+    <script>
+      // abertura: 1x por sessão; ?intro=1 força, ?intro=0 pula
+      (function () {
+        var q = new URLSearchParams(location.search).get("intro");
+        var show = q === "1" || (q !== "0" && !sessionStorage.getItem("guna-intro"));
+        document.documentElement.classList.add(show ? "intro-on" : "intro-off", "js");
+      })();
+    </script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+    <script src="vendor/gsap/gsap.min.js" defer></script>
+    <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="sfx.js" defer></script>
+    <script src="data.js" defer></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <!-- ============ ABERTURA ============ -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="in-rays"></div>
+      <img class="in-sol" src="img/sol.webp" alt="" />
+      <div class="in-stack" id="inStack"></div>
+      <div class="in-word"><img src="img/logo.webp" alt="" /><p>Toca aí e pede, pô!</p></div>
+      <div class="in-wave"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 160c120-60 240-60 360 0s240 60 360 0 240-60 360 0 240 60 360 0V320H0z" /></svg></div>
+      <button class="in-skip" id="inSkip">Pular ›</button>
+    </div>
+
+    <aside class="concept-banner" aria-label="Página conceito"><span>Conceito</span> Página viva Guna · <b>Link Click</b></aside>
+
+    <header class="top" id="top">
+      <a class="brand" href="#hero" aria-label="Guna, início"><img src="img/logo-word.webp" alt="Guna" width="104" height="36" /></a>
+      <button class="unit-btn" id="unitBtn" aria-label="Trocar unidade"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="unitName">Garopaba</span><i aria-hidden="true">▾</i></button>
+      <button class="icon-btn" id="somBtn" aria-label="Som liga/desliga">🔊</button>
+      <button class="bag-btn" id="bagBtn" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></svg><b id="bagCount">0</b></button>
+    </header>
+
+    <main>
+      <!-- ============ HERO: burger desmontado + nome gigante ============ -->
+      <section class="hero" id="hero" aria-label="Destaques">
+        <div class="hero-sticky">
+          <div class="h-glow" aria-hidden="true"></div>
+          <h1 class="h-giant" id="hGiant" aria-live="polite">OZZY</h1>
+          <p class="h-kicker" id="hKicker">Burguer · Garopaba</p>
+          <div class="h-stage" id="hStage">
+            <div class="h-stack" id="hStack"></div>
+            <svg class="h-lines" id="hLines" aria-hidden="true"></svg>
+            <div class="h-labels" id="hLabels"></div>
+          </div>
+          <div class="h-sticker" id="hSticker"><small>só</small><b id="hPrice">R$ 51</b></div>
+          <button class="h-arrow l" id="hPrev" aria-label="Burger anterior">‹</button>
+          <button class="h-arrow r" id="hNext" aria-label="Próximo burger">›</button>
+          <div class="h-bottom">
+            <div class="h-cta">
+              <button class="btn primary" id="hMontar">Montar este</button>
+              <button class="btn glass" id="hAR"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8zM5 9.7l6 3.4v6.6l-6-3.3zm8 10V13l6-3.3v6.6z"/></svg>Ver na mesa</button>
+            </div>
+            <div class="h-dots" id="hDots" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MONTE O SEU ============ -->
+      <section class="sec monte" id="monte" aria-label="Monte o seu">
+        <header class="sec-head rv"><p class="kicker">01 · Monte o seu</p><h2>Camada por camada. <em>Preço na hora.</em></h2></header>
+        <div class="bases" id="bases" aria-label="Escolha a base"></div>
+        <div class="m-grid">
+          <div class="m-stage" id="mStageWrap">
+            <div class="m-sun" aria-hidden="true"></div>
+            <div class="m-stack" id="mStack"></div>
+            <div id="mBits" class="bits" aria-hidden="true"></div>
+            <strong class="m-price" id="mPrice" aria-live="polite">R$ 0,00</strong>
+            <button class="pill m-x" id="mExplode" aria-pressed="false">Abrir camadas</button>
+          </div>
+          <div class="m-ctrl">
+            <div class="m-row"><span class="m-lbl">Pão</span><div class="pills" id="paoPick"></div></div>
+            <div class="m-row" id="queijoRow"><span class="m-lbl">Queijo da casa</span><div class="pills" id="queijoPick"></div></div>
+            <div class="chips" id="ringTabs" role="tablist"></div>
+            <div class="ings" id="ings" aria-label="Ingredientes: toque para adicionar"></div>
+            <div class="comanda" id="comanda" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AR ============ -->
+      <section class="sec ar" id="ar" aria-label="Ver na mesa em realidade aumentada">
+        <header class="sec-head rv"><p class="kicker">02 · Realidade aumentada</p><h2>Na sua mesa. <em>Tamanho real.</em></h2><p id="arCaps" class="caps">Aponte a câmera para a mesa: o lanche aparece do tamanho que chega.</p></header>
+        <div class="ar-stage" id="arStageWrap">
+          <canvas id="aStage" aria-label="Item em 3D: arraste para girar, pinça para zoom"></canvas>
+          <div class="ar-load" id="arLoad"><span class="spin"></span>Carregando o 3D…</div>
+          <div class="ar-info"><b id="arName">Ozzy</b><span id="arPrice"></span><p id="arSize"></p></div>
+        </div>
+        <div class="ar-cta">
+          <button class="btn primary big" id="arGo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8zM5 9.7l6 3.4v6.6l-6-3.3zm8 10V13l6-3.3v6.6z"/></svg><span id="arGoTxt">Ver na minha mesa</span></button>
+          <button class="btn yellow big" id="arLive" hidden>Montar ao vivo na mesa</button>
+        </div>
+        <nav class="chips ar-cats" id="arCats" aria-label="Categorias do AR"></nav>
+        <div class="ar-row" id="arGrid"></div>
+      </section>
+
+      <!-- ============ CARDÁPIO ============ -->
+      <section class="sec cardapio" id="cardapio" aria-label="Cardápio">
+        <header class="sec-head rv"><p class="kicker">03 · Cardápio</p><h2>Tudo da Guna. <em>Preço oficial.</em></h2></header>
+        <div class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg><input id="q" type="search" placeholder="Buscar: bacon, vegano, burrito…" aria-label="Buscar no cardápio" /></div>
+        <nav class="chips sticky-chips" id="cats" aria-label="Categorias"></nav>
+        <div id="list"></div>
+      </section>
+
+      <!-- ============ HISTÓRIA ============ -->
+      <section class="sec historia" id="historia" aria-label="Nossa história">
+        <img src="img/sol.webp" alt="" class="hist-sol" width="160" height="160" loading="lazy" />
+        <p class="kicker">04 · De Bali pra Garopaba</p>
+        <div class="hist-txt" id="histTxt">
+          <p>Da <b>Austrália</b> e de <b>Bali</b> pra Garopaba: amor e hambúrguer na <b>Balinésia brasileira</b>.</p>
+        </div>
+        <blockquote class="rv">“O aioli é nosso tempero, o amor nosso segredo.”</blockquote>
+        <p class="fine">Fonte: gunahamburgueria.com.br</p>
+      </section>
+
+      <!-- ============ UNIDADES ============ -->
+      <section class="sec unidades" id="unidades" aria-label="Unidades">
+        <header class="sec-head rv"><p class="kicker">05 · Onde tem Guna</p><h2>Três casas. <em>Um aioli.</em></h2></header>
+        <div class="u-cards" id="uCards"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções">
+      <a href="#hero" data-nav="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Início</a>
+      <a href="#monte" data-nav="monte"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10c0-4 4-7 9-7s9 3 9 7zm0 2h18v2H3zm1 4h16c0 3-2 5-5 5H9c-3 0-5-2-5-5z"/></svg>Monte</a>
+      <a href="#ar" data-nav="ar" class="tab-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8zM5 9.7l6 3.4v6.6l-6-3.3zm8 10V13l6-3.3v6.6z"/></svg>AR</a>
+      <a href="#cardapio" data-nav="cardapio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v3H4zm0 6.5h16v3H4zM4 17h16v3H4z"/></svg>Cardápio</a>
+      <button data-bag><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></svg>Sacola<b id="tabBagN"></b></button>
+    </nav>
+
+    <footer class="foot">
+      <img src="img/logo.webp" alt="" width="72" height="72" loading="lazy" />
+      <p>Garopaba · Campeche · Surfland<br /><small>Preços e itens dos cardápios online oficiais da Guna, lidos em 14/11/2026. Fotos dos ingredientes: ilustrativas.</small></p>
+      <a class="linkclick" href="https://phlinkclick.shop/" target="_blank" rel="noopener">Feito com <strong>LINK CLICK</strong> · PH &amp; Cri.Criador <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <!-- folhas (bottom sheets) -->
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Item"><div class="sheet-panel"><button class="sheet-close" aria-label="Fechar">×</button><div id="sheetBody"></div></div></div>
+    <div class="sheet" id="bag" role="dialog" aria-modal="true" aria-label="Sacola"><div class="sheet-panel"><button class="sheet-close" aria-label="Fechar">×</button><div id="bagBody" class="sh-pad"></div></div></div>
+    <div class="sheet" id="unitSheet" role="dialog" aria-modal="true" aria-label="Unidades"><div class="sheet-panel"><button class="sheet-close" aria-label="Fechar">×</button><div id="unitBody" class="sh-pad"></div></div></div>
+    <div class="sheet" id="arSheet" role="dialog" aria-modal="true" aria-label="Realidade aumentada"><div class="sheet-panel"><button class="sheet-close" aria-label="Fechar">×</button><div id="arSheetBody" class="sh-pad"></div></div></div>
+
+    <!-- camada sobre o AR (vira o dom-overlay do WebXR) -->
+    <div class="ar-overlay" id="arOverlay">
+      <div id="arCam" class="ar-cam"></div>
+      <div class="ar-ui ar-ui-top"><button class="round" id="arClose" aria-label="Sair do AR">×</button><div><b id="arOvName"></b><span id="arOvPrice"></span></div><button class="round" id="arUndo" aria-label="Desfazer última camada">↶</button></div>
+      <p class="ar-status" id="arStatus" aria-live="polite"></p>
+      <div class="ar-ui ar-chips" id="arChips" hidden></div>
+    </div>
+    <div class="ar-wait" id="arWait" aria-live="polite"><span class="spin"></span><b id="arWaitTxt">Abrindo o AR…</b></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

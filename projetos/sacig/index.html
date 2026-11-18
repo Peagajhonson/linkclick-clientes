@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Lucas Signorini, SACIG. Graffiti, animação e tattoo. Conheça os dois universos do artista e converse sobre a sua ideia." />
+    <title>SACIG — Arte na rua. Traço na pele.</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0c'/%3E%3Cpath d='M44 17H25c-8 0-10 13-1 15l13 3c8 2 6 12-2 12H17' fill='none' stroke='%23f7b91f' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="preload" as="image" href="./assets/sacig-portrait.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./assets/sacig-logo.webp" />
+    <script src="../../qualidade.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- Abertura uma vez por sessão; pula com ?intro=0, força com ?intro=1. Some sozinha em 7 s se algo falhar. -->
+    <script>window.__introFailsafe=0;try{var q=new URLSearchParams(location.search).get("intro"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(q==="1"||(q!=="0"&&!rm&&!sessionStorage.getItem("sacig-intro")&&localStorage.getItem("sacig-motion-paused")!=="true")){document.documentElement.classList.add("intro-on","intro-hold");window.__introFailsafe=setTimeout(function(){document.documentElement.classList.remove("intro-on","intro-hold")},7000)}}catch(e){}</script>
+    <script src="../../vendor/gsap.min.js" defer></script>
+    <script src="../../vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../../vendor/SplitText.min.js" defer></script>
+    <script src="./script.js" defer></script>
+    <script src="./intro.js" defer></script>
+  </head>
+  <body>
+    <div class="intro" id="intro">
+      <div class="intro-bg" aria-hidden="true"></div>
+      <div class="intro-band" aria-hidden="true"></div>
+      <canvas class="intro-canvas" aria-hidden="true"></canvas>
+      <div class="intro-center" aria-hidden="true">
+        <img class="intro-logo" src="./assets/sacig-logo.webp" alt="" width="1024" height="1024" />
+        <p class="intro-name">Lucas Signorini</p>
+        <p class="intro-tags">Graffiti · Animação · Tattoo</p>
+      </div>
+      <button class="intro-skip" type="button">Pular abertura</button>
+    </div>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="concept-banner" aria-label="Página conceito"><span>Conceito</span> Apresentação visual · SACIG</aside>
+
+    <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="spray-stroke" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#f7b91f" /><stop offset=".35" stop-color="#ea4e1a" /><stop offset=".65" stop-color="#f33a9c" /><stop offset="1" stop-color="#11ade1" />
+        </linearGradient>
+        <filter id="liquid-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".011 .017" numOctaves="2" seed="11" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2.4" result="soft" />
+          <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <header class="site-header glass-material">
+      <a class="wordmark" href="#inicio" aria-label="SACIG, início">SACIG<span class="brand-dot" aria-hidden="true"></span></a>
+      <span class="header-descriptor">Lucas Signorini</span>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#trabalhos" data-nav-section="trabalhos">Trabalhos</a>
+        <a href="#perfis" data-nav-section="perfis">Os perfis</a>
+        <a href="#contato" data-nav-section="contato">Contato</a>
+      </nav>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Pausar movimento" aria-pressed="false" title="Pausar movimento" hidden>
+        <svg class="pause-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z" /></svg>
+        <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>
+      </button>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-title" data-section>
+        <div class="hero-photo" role="img" aria-label="SACIG concentrado na pintura de um muro"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content content-width">
+          <p class="eyebrow hero-eyebrow"><span aria-hidden="true"></span> Graffiti · Animação · Tattoo</p>
+          <div class="hero-logo-wrap">
+            <div class="logo-tilt">
+              <img class="hero-logo" src="./assets/sacig-logo.webp" alt="SACIG — assinatura em graffiti com personagem ilustrado" width="1024" height="1024" fetchpriority="high" />
+            </div>
+            <div class="splats" aria-hidden="true">
+              <i style="--l:4%;--t:30%;--s:9px;--c:#f33a9c;--d:0ms;--dx:-4px;--dy:-6px"></i>
+              <i style="--l:12%;--t:78%;--s:6px;--c:#11ade1;--d:60ms;--dx:3px;--dy:5px"></i>
+              <i style="--l:88%;--t:22%;--s:11px;--c:#f7b91f;--d:120ms;--dx:5px;--dy:-4px"></i>
+              <i style="--l:94%;--t:58%;--s:6px;--c:#14af6b;--d:180ms;--dx:-3px;--dy:6px"></i>
+              <i style="--l:72%;--t:90%;--s:8px;--c:#ea4e1a;--d:90ms;--dx:4px;--dy:4px"></i>
+              <i style="--l:38%;--t:6%;--s:5px;--c:#85c244;--d:150ms;--dx:-5px;--dy:-3px"></i>
+              <i style="--l:58%;--t:2%;--s:7px;--c:#7545b2;--d:210ms;--dx:3px;--dy:-6px"></i>
+            </div>
+          </div>
+          <div class="hero-copy">
+            <h1 id="hero-title"><span class="hl"><span>Arte na rua.</span></span> <span class="hl" style="--d:110ms"><span>Traço na <span class="mark">pele<svg class="scribble" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c16-5 34-6 52-4 20 2 42 4 64-2" /></svg></span><span class="accent">.</span></span></span></h1>
+            <p>Um artista. Diferentes formas de deixar marca.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" data-profile="ink" href="https://www.instagram.com/sacigink/" target="_blank" rel="noopener noreferrer">Quero uma tattoo<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+              <a class="button button-glass" href="#trabalhos">Ver a arte<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-bottom content-width" aria-hidden="true"><span>Lucas Signorini / SACIG</span><span>Explore o traço <span class="down-arrow">↓</span></span></div>
+      </section>
+
+      <div class="signature-line" aria-hidden="true">
+        <div class="marquee">
+          <div class="marquee-track"><span>Graffiti</span><b>✳</b><span>Animação</span><b>✳</b><span>Tattoo</span><b>✳</b><span>Expressão sem molde</span><b>✳</b><span>Identidade em cada traço</span><b>✳</b></div>
+          <div class="marquee-track"><span>Graffiti</span><b>✳</b><span>Animação</span><b>✳</b><span>Tattoo</span><b>✳</b><span>Expressão sem molde</span><b>✳</b><span>Identidade em cada traço</span><b>✳</b></div>
+        </div>
+      </div>
+
+      <section class="art-section section-space content-width" id="trabalhos" aria-labelledby="art-title" data-section>
+        <span id="arte" class="anchor-alias" aria-hidden="true"></span>
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow"><span class="section-number">01 /</span> Trabalhos selecionados</p><h2 id="art-title"><span class="hl"><span>O traço</span></span> <span class="hl muted-heading" style="--d:110ms"><span>de perto.</span></span></h2></div>
+          <p class="section-intro">Entre a rua e a pele,<br />uma identidade que atravessa formatos.</p>
+        </div>
+
+        <div class="portfolio-filters glass-material" id="portfolio-filters" role="group" aria-label="Filtrar trabalhos" hidden>
+          <span class="glass-drop" aria-hidden="true"></span>
+          <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="graffiti" aria-pressed="false">Graffiti</button>
+          <button type="button" data-filter="tattoo" aria-pressed="false">Tattoo</button>
+        </div>
+        <div class="portfolio-grid" id="portfolio-grid" aria-label="Trabalhos do artista">
+          <figure class="art-card" data-project="graffiti" data-reveal style="--i:0">
+            <button class="art-open" type="button" data-lightbox="./assets/project-DcSHKq9HI2-.webp" data-caption="Mural em parceria — registro publicado no perfil @sacig." aria-label="Ampliar mural em parceria">
+              <img src="./assets/project-DcSHKq9HI2-.webp" alt="Mural de graffiti com personagens e os artistas em frente ao trabalho" width="960" height="960" loading="lazy" decoding="async" />
+              <span class="art-image-tag">Graffiti · Em parceria</span>
+              <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4h6v6M10 20H4v-6m16-10-7 7M4 20l7-7" /></svg></span>
+            </button>
+            <figcaption><span>Mural em parceria</span><a class="project-source" href="https://www.instagram.com/p/DcSHKq9HI2-/" target="_blank" rel="noopener noreferrer">Ver no Instagram <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="art-card" data-project="tattoo" data-reveal style="--i:1">
+            <button class="art-open" type="button" data-lightbox="./assets/project-DepXtDNGcyj.webp" data-caption="Anjo em preto e cinza — trabalho publicado em @sacigink. A legenda original informa duas sessões." aria-label="Ampliar tattoo de anjo em preto e cinza">
+              <img src="./assets/project-DepXtDNGcyj.webp" alt="Tatuagem de anjo em preto e cinza na lateral do pescoço" width="819" height="960" loading="lazy" decoding="async" />
+              <span class="art-image-tag">Tattoo</span>
+              <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4h6v6M10 20H4v-6m16-10-7 7M4 20l7-7" /></svg></span>
+            </button>
+            <figcaption><span>Anjo em preto e cinza</span><a class="project-source" href="https://www.instagram.com/p/DepXtDNGcyj/" target="_blank" rel="noopener noreferrer">Ver no Instagram <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="art-card" data-project="graffiti" data-reveal style="--i:2">
+            <button class="art-open" type="button" data-lightbox="./assets/project-DbEff9tMbgr.webp" data-caption="Graffiti em conjunto — capa do reel publicado em @sacig com a legenda “Free com os brabos”." aria-label="Ampliar graffiti em conjunto">
+              <img src="./assets/project-DbEff9tMbgr.webp" alt="Graffiti colorido em porta de metal, em registro de trabalho coletivo" width="540" height="960" loading="lazy" decoding="async" />
+              <span class="art-image-tag">Graffiti · Em conjunto</span>
+              <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4h6v6M10 20H4v-6m16-10-7 7M4 20l7-7" /></svg></span>
+            </button>
+            <figcaption><span>Graffiti em conjunto</span><a class="project-source" href="https://www.instagram.com/reel/DbEff9tMbgr/" target="_blank" rel="noopener noreferrer">Ver no Instagram <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="art-card" data-project="tattoo" data-reveal style="--i:3">
+            <button class="art-open" type="button" data-lightbox="./assets/project-DepXRxPhO8f.webp" data-caption="Gato de Alice — tatuagem publicada no portfólio @sacigink." aria-label="Ampliar tattoo do Gato de Alice">
+              <img src="./assets/project-DepXRxPhO8f.webp" alt="Tatuagem sombreada do Gato de Alice no braço" width="960" height="960" loading="lazy" decoding="async" />
+              <span class="art-image-tag">Tattoo</span>
+              <span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4h6v6M10 20H4v-6m16-10-7 7M4 20l7-7" /></svg></span>
+            </button>
+            <figcaption><span>Gato de Alice</span><a class="project-source" href="https://www.instagram.com/p/DepXRxPhO8f/" target="_blank" rel="noopener noreferrer">Ver no Instagram <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+        <p class="filter-status sr-only" id="filter-status" role="status" aria-live="polite"></p>
+
+      </section>
+
+      <section class="profiles-section content-width" id="perfis" aria-labelledby="profiles-title" data-section>
+        <div class="profiles-heading" data-reveal><p class="eyebrow"><span class="section-number">02 /</span> Siga o seu interesse</p><h2 id="profiles-title"><span class="hl"><span>Dois universos.</span></span> <span class="hl" style="--d:110ms"><span>A mesma assinatura.</span></span></h2><p>Escolha o perfil e conheça mais de perto.</p></div>
+        <div class="profile-grid">
+          <a class="profile-card profile-art" data-profile="art" href="https://www.instagram.com/sacig/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <img class="profile-avatar" src="./assets/profile-art.webp" width="100" height="100" alt="" loading="lazy" />
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+            <span class="profile-label">Graffiti & animação</span>
+            <strong>@sacig</strong>
+            <span class="profile-description">Ideias, cores e expressão autoral.</span>
+            <span class="profile-bottom">Explorar o universo <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="profile-card profile-ink" data-profile="ink" href="https://www.instagram.com/sacigink/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <img class="profile-avatar" src="./assets/profile-ink.webp" width="100" height="100" alt="" loading="lazy" />
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+            <span class="profile-label">Tattoo</span>
+            <strong>@sacigink</strong>
+            <span class="profile-description">Portfólio de tatuagens do artista.</span>
+            <span class="profile-bottom">Ver tattoos e conversar <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="contact-section section-space" id="contato" aria-labelledby="contact-title" data-section>
+        <div class="content-width contact-layout">
+          <div data-reveal><p class="eyebrow"><span class="section-number">03 /</span> Vamos dar forma</p><h2 id="contact-title"><span class="hl"><span>Sua ideia.</span></span> <span class="hl" style="--d:110ms"><span class="spray-text mark">O próximo traço.<svg class="scribble" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7c18-4 36-5 54-3 21 2 41 3 62-2" /></svg></span></span></h2><p class="contact-intro">Uma referência, uma vontade, uma história.<br />Conta para o SACIG o que você imaginou.</p><p class="location-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z" /><circle cx="12" cy="10" r="2.5" /></svg>Franco da Rocha · SP</p></div>
+          <div class="contact-actions" data-reveal>
+            <a class="button button-primary contact-primary" data-profile="ink" href="https://www.instagram.com/sacigink/" target="_blank" rel="noopener noreferrer"><span>Conversar sobre tattoo<small>@sacigink</small></span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-secondary contact-primary" data-profile="art" href="https://www.instagram.com/sacig/" target="_blank" rel="noopener noreferrer"><span>Graffiti, animação & outras ideias<small>@sacig</small></span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <div class="briefing-prompt"><p>Ainda organizando a ideia?</p><button class="text-link" type="button" data-open-briefing>Preparar minha mensagem <span aria-hidden="true">↗</span></button><span>Escreva, copie e envie ao artista.</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer content-width"><a class="footer-wordmark" href="#inicio">SACIG<span class="accent">.</span></a><p>Lucas Signorini. Identidade em cada traço.</p><a class="linkclick" href="https://cricriador.shop/" target="_blank" rel="noopener noreferrer">Feito com <strong>LINK CLICK</strong> by Cri.Criador <span aria-hidden="true">↗</span></a></footer>
+
+    <nav class="mobile-dock glass-material" aria-label="Navegação rápida">
+      <span class="glass-drop" aria-hidden="true"></span>
+      <a href="#inicio" data-nav-section="inicio" aria-current="location"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10z" /></svg><span>Início</span></a>
+      <a href="#trabalhos" data-nav-section="trabalhos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg><span>Trabalhos</span></a>
+      <a href="#perfis" data-nav-section="perfis"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.9" r=".8" fill="currentColor" stroke="none" /></svg><span>Perfis</span></a>
+      <a href="#contato" data-nav-section="contato"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-1 1v-9.5A8.5 8.5 0 1 1 21 11.5z" /><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-linecap="round" stroke-width="2.5" /></svg><span>Contato</span></a>
+    </nav>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar imagem"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+      <figure><img id="lightbox-image" src="./assets/sacig-portrait.webp" alt="" /><figcaption id="lightbox-caption"></figcaption></figure>
+    </dialog>
+
+    <dialog class="briefing-dialog glass-material" id="briefing-dialog" aria-labelledby="briefing-title" aria-describedby="briefing-description">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar formulário"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+      <p class="eyebrow accent">O primeiro traço</p><h2 id="briefing-title">Conta sua ideia.</h2><p id="briefing-description">Prepare uma mensagem para copiar e enviar. Nada é enviado por este formulário.</p>
+      <form id="briefing-form">
+        <label for="briefing-name">Seu nome<input id="briefing-name" name="name" autocomplete="given-name" maxlength="80" placeholder="Como você se chama?" required /></label>
+        <label for="briefing-format">Qual é a ideia?<select id="briefing-format" name="format"><option value="Uma tattoo">Uma tattoo</option><option value="Graffiti">Graffiti</option><option value="Animação">Animação</option><option value="Outro formato">Outro formato</option><option value="Ainda quero descobrir">Ainda quero descobrir</option></select></label>
+        <label for="briefing-idea">O que você imaginou?<textarea id="briefing-idea" name="idea" rows="4" minlength="5" maxlength="1600" placeholder="Conte a ideia, as referências e o que é importante para você." required></textarea></label>
+        <button class="button button-primary" type="submit">Preparar mensagem<span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="briefing-result" id="briefing-result" hidden>
+        <label for="briefing-message">Sua mensagem<textarea id="briefing-message" rows="7" readonly></textarea></label>
+        <div class="result-actions"><button class="button button-primary" id="copy-message" type="button">Copiar mensagem<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" /></svg></button><button class="button button-ghost" id="edit-message" type="button">Editar ideia</button></div>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">Depois de copiar, envie ao artista pelo Instagram.</p>
+        <a class="text-link" id="briefing-profile-link" data-profile="ink" href="https://www.instagram.com/sacigink/" target="_blank" rel="noopener noreferrer">Abrir @sacigink <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+  </body>
+</html>

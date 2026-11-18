@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0c" />
+    <title>Los’ Alves · Barbearia em Sarzedo · Desde 2018</title>
+    <meta name="description" content="Barbearia Los’ Alves, desde 2018 em Sarzedo/MG. Excelência na sua assinatura de estilo. Agende seu horário." />
+    <meta property="og:title" content="Los’ Alves · Barbearia" />
+    <meta property="og:description" content="Excelência na sua assinatura de estilo. Venha para o alto padrão." />
+    <meta property="og:image" content="img/og.jpg" />
+    <link rel="icon" type="image/png" href="img/icon-64.png" />
+    <link rel="apple-touch-icon" href="img/icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
+    <link rel="preload" as="image" href="img/logo.webp" />
+    <script src="../../qualidade.js"></script>
+    <link rel="stylesheet" href="losalves.css" />
+    <!-- Abertura uma vez por sessão; ?intro=1 força, ?intro=0 pula. Some sozinha em 9 s se o JS falhar. -->
+    <script>window.__laFailsafe=0;try{history.scrollRestoration="manual"}catch(e){}try{var q=new URLSearchParams(location.search).get("intro");if(q==="1"||(q!=="0"&&!sessionStorage.getItem("la-intro"))){document.documentElement.classList.add("intro-on");window.__laFailsafe=setTimeout(function(){document.documentElement.classList.remove("intro-on")},9000)}}catch(e){}</script>
+    <script src="../../vendor/gsap.min.js" defer></script>
+    <script src="../../vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../../vendor/SplitText.min.js" defer></script>
+    <script src="sfx-losalves.js" defer></script>
+    <script src="losalves.js" defer></script>
+  </head>
+  <body>
+    <!-- ABERTURA: poste gira · navalha risca · pincel amarelo · logo real · corte que abre a tela -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="in-half in-top"><div class="in-stage">
+        <div class="in-pole"><i></i></div>
+        <svg class="in-brush" viewBox="0 0 600 120" preserveAspectRatio="none"><path pathLength="1" d="M18 78 C140 60 300 52 420 58 S560 66 584 50" /></svg>
+        <img class="in-logo" src="img/logo.webp" alt="" width="896" height="696" />
+        <p class="in-sub"><span>Sarzedo</span><i></i><span>MG</span></p>
+      </div></div>
+      <div class="in-half in-bot"><div class="in-stage">
+        <div class="in-pole"><i></i></div>
+        <svg class="in-brush" viewBox="0 0 600 120" preserveAspectRatio="none"><path pathLength="1" d="M18 78 C140 60 300 52 420 58 S560 66 584 50" /></svg>
+        <img class="in-logo" src="img/logo.webp" alt="" width="896" height="696" />
+        <p class="in-sub"><span>Sarzedo</span><i></i><span>MG</span></p>
+      </div></div>
+      <div class="in-blade"></div>
+      <div class="in-hairs"></div>
+      <button type="button" class="in-skip" id="in-skip">Pular</button>
+      <p class="in-sound" id="in-sound">toque para ouvir</p>
+    </div>
+
+    <aside class="concept-banner" aria-label="Página conceito"><span>Conceito</span> Los’ Alves · <b>Link Click</b></aside>
+
+    <!-- poste de barbeiro = barra de progresso do scroll -->
+    <div class="pole-bar" aria-hidden="true"><i id="pole-fill"></i></div>
+
+    <header class="top" id="top">
+      <a class="brand" href="#inicio" aria-label="Los’ Alves, início"><img src="img/logo.webp" alt="Los’ Alves" width="896" height="696" /></a>
+      <nav class="top-nav" aria-label="Seções">
+        <a href="#servicos">Serviços</a><a href="#planos">Planos</a><a href="#casa">A casa</a><a href="#chegar">Onde fica</a>
+      </nav>
+      <div class="top-r">
+        <button type="button" class="icon-btn" id="snd" aria-pressed="true" aria-label="Som ligado. Tocar para desligar">
+          <svg class="snd-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /></svg>
+          <svg class="snd-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+        </button>
+        <a class="btn btn-y btn-sm" href="#agendar" data-go="agendar">Agendar</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="h-t">
+        <div class="hero-bg" aria-hidden="true"><picture><source media="(min-width: 900px)" srcset="img/salao.webp" /><img src="img/salao-m.webp" alt="" width="900" height="1200" /></picture></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live" id="live"><i></i><b id="live-t">Aberto agora</b></span> Barbearia · Sarzedo/MG</p>
+          <h1 id="h-t" class="h-split">Excelência na sua <em>assinatura</em> de estilo.</h1>
+          <p class="lead">Desde 2018. Venha para o alto padrão.</p>
+          <div class="ctas">
+            <a class="btn btn-y" href="#agendar" data-go="agendar"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>Agendar horário</a>
+            <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+          </div>
+          <ul class="hero-facts">
+            <li><a class="g-stars" href="https://www.google.com/maps/place/Los%E2%80%99+Alves+-+Barbearia/@-20.0431409,-44.1452765,17z/data=!3m1!4b1!4m6!3m5!1s0xa6c985fa811685:0x93b921e2d64de7a5!8m2!3d-20.0431409!4d-44.1452765!16s%2Fg%2F11gsbmpxwx" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google. Ver avaliações"><b>5,0 <span class="stars5" aria-hidden="true">★★★★★</span></b><span>no Google · ver avaliações ↗</span></a></li>
+            <li><b>2018</b><span>desde</span></li>
+            <li><b>Café</b><span>e Wi-Fi na casa</span></li>
+          </ul>
+        </div>
+        <figure class="hero-photo">
+          <div class="frame">
+            <img src="img/hero.webp" alt="Guilherme Alves cortando o cabelo de um cliente na Los’ Alves" width="720" height="960" />
+            <i class="scan" aria-hidden="true"></i>
+            <svg class="b-outline" aria-hidden="true"><rect pathLength="1" /></svg>
+          </div>
+          <span class="sticker st-1">✂ Precisão nos detalhes</span>
+          <a class="sticker st-2 g-stars" href="https://www.google.com/maps/place/Los%E2%80%99+Alves+-+Barbearia/@-20.0431409,-44.1452765,17z/data=!3m1!4b1!4m6!3m5!1s0xa6c985fa811685:0x93b921e2d64de7a5!8m2!3d-20.0431409!4d-44.1452765!16s%2Fg%2F11gsbmpxwx" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google. Ver avaliações"><b>5,0</b> <span class="stars5" aria-hidden="true">★★★★★</span> Google</a>
+          <figcaption>Guilherme Alves · dono e barbeiro</figcaption>
+        </figure>
+      </section>
+
+      <!-- fita -->
+      <div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div>
+
+      <!-- AGENDAMENTO -->
+      <section class="sec book-sec" id="agendar" aria-labelledby="bk-t">
+        <header class="sec-h">
+          <p class="eyebrow"><span class="num">01</span> Agendamento</p>
+          <h2 id="bk-t">Seu horário em <em>5 toques.</em></h2>
+          <p class="sec-sub">Escolhe, confirma e a mensagem já sai pronta pro WhatsApp da casa.</p>
+        </header>
+
+        <div class="book" id="book">
+          <ol class="steps" id="steps" aria-label="Etapas">
+            <li><button type="button" data-step="0" aria-current="step">Serviço</button></li>
+            <li><button type="button" data-step="1">Barbeiro</button></li>
+            <li><button type="button" data-step="2">Dia</button></li>
+            <li><button type="button" data-step="3">Hora</button></li>
+            <li><button type="button" data-step="4">Você</button></li>
+            <i class="steps-pill" aria-hidden="true"></i>
+          </ol>
+
+          <div class="panes" id="panes">
+            <!-- 0 serviço -->
+            <div class="pane" data-pane="0">
+              <p class="pane-t">O que vamos fazer? <small>pode marcar mais de um</small></p>
+              <div class="svc-grid" id="svc-grid" role="group" aria-label="Serviços"></div>
+            </div>
+            <!-- 1 barbeiro -->
+            <div class="pane" data-pane="1" hidden>
+              <p class="pane-t">Com quem?</p>
+              <div class="pro-list" id="pro-list" role="radiogroup" aria-label="Barbeiro">
+                <button type="button" class="pro" role="radio" aria-checked="false" data-pro="Guilherme Alves">
+                  <img src="img/dono.webp" alt="" width="720" height="900" loading="lazy" />
+                  <span><b>Guilherme Alves</b><small>Dono e barbeiro</small></span><i class="tick" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="pro" role="radio" aria-checked="false" data-pro="Equipe Los’ Alves">
+                  <span class="pro-av" aria-hidden="true"><img src="img/logo.webp" alt="" width="896" height="696" /></span>
+                  <span><b>Equipe Los’ Alves</b><small>Quem estiver livre primeiro</small></span><i class="tick" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <!-- 2 dia -->
+            <div class="pane" data-pane="2" hidden>
+              <p class="pane-t">Qual dia? <small id="mes-t"></small></p>
+              <div class="days" id="days" role="radiogroup" aria-label="Dia"></div>
+              <p class="pane-note">Domingo a casa descansa.</p>
+            </div>
+            <!-- 3 hora -->
+            <div class="pane" data-pane="3" hidden>
+              <p class="pane-t">Que horas? <small id="dia-t"></small></p>
+              <div class="slots" id="slots" role="radiogroup" aria-label="Horário"></div>
+              <p class="pane-note">Horário de funcionamento da casa. A barbearia confirma a vaga na resposta.</p>
+            </div>
+            <!-- 4 você -->
+            <div class="pane" data-pane="4" hidden>
+              <p class="pane-t">Só falta você.</p>
+              <form class="you" id="you" autocomplete="on">
+                <label class="field"><span>Seu nome</span><input id="f-nome" name="name" autocomplete="name" required maxlength="40" placeholder="Como te chamamos?" /></label>
+                <label class="switch-row"><span><b>Sou assinante Los’</b><small>Gold, Platinum, Black, Premium ou Family</small></span><input type="checkbox" id="f-ass" class="switch" /></label>
+                <label class="field"><span>Algum detalhe? <small>opcional</small></span><input id="f-obs" maxlength="90" placeholder="Ex.: degradê baixo, barba desenhada" /></label>
+              </form>
+            </div>
+          </div>
+
+          <div class="book-foot">
+            <div class="resumo" id="resumo" aria-live="polite"><span class="r-empty">Escolha um serviço para começar</span></div>
+            <div class="book-nav">
+              <button type="button" class="btn btn-ghost" id="bk-back" disabled>Voltar</button>
+              <button type="button" class="btn btn-y" id="bk-next" disabled>Continuar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- comanda -->
+        <div class="ticket-wrap" id="ticket-wrap" hidden>
+          <div class="slot" aria-hidden="true"></div>
+          <article class="ticket" id="ticket" aria-labelledby="tk-t">
+            <header><img src="img/logo.webp" alt="" width="896" height="696" /><p>Comanda nº <b id="tk-n">0000</b></p></header>
+            <h3 id="tk-t">Pré-agendamento</h3>
+            <dl id="tk-dl"></dl>
+            <p class="tk-note">Envie no WhatsApp para a casa confirmar. Pagamento no Pix, cartão ou online.</p>
+            <span class="stamp" id="stamp">Quase lá</span>
+            <div class="tk-actions">
+              <a class="btn btn-wa" id="tk-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z" /><path d="M9 8.4c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .5-.1.6l-.5.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.5 2.4.3.2.5.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .6-.3 1.4-1 1.7-.6.3-1.4.4-3-.3a9.7 9.7 0 0 1-4.3-4c-.7-1.3-.6-2.3-.1-3.7z" /></svg>Enviar no WhatsApp</a>
+              <a class="btn btn-ghost" href="https://www.app.frizzar.com.br/p/losalves" target="_blank" rel="noopener">Prefiro agendar na Frizzar ↗</a>
+              <button type="button" class="link-b" id="tk-new">Montar outro horário</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section class="sec" id="servicos" aria-labelledby="sv-t">
+        <header class="sec-h">
+          <p class="eyebrow"><span class="num">02</span> Serviços</p>
+          <h2 id="sv-t">Mais do que serviços, <em>experiências.</em></h2>
+          <p class="sec-sub">Do pezinho à desondulação. Valor confirmado no agendamento.</p>
+        </header>
+        <div class="rail" id="rail" tabindex="0" aria-label="Serviços, arraste para o lado"></div>
+        <div class="rail-ctl">
+          <div class="rail-dots" id="rail-dots" aria-hidden="true"></div>
+          <div class="rail-btns"><button type="button" class="icon-btn" id="rail-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" /></svg></button><button type="button" class="icon-btn" id="rail-next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" /></svg></button></div>
+        </div>
+      </section>
+
+      <!-- PLANOS -->
+      <section class="sec plans-sec" id="planos" aria-labelledby="pl-t">
+        <header class="sec-h">
+          <p class="eyebrow"><span class="num">03</span> Los’ por assinatura</p>
+          <h2 id="pl-t">Corte e barba <em>sempre em dia.</em></h2>
+          <p class="sec-sub">Benefícios exclusivos e economia no fim do mês.</p>
+        </header>
+        <div class="plans" id="plans"></div>
+        <p class="plans-foot"><a class="btn btn-ghost" href="https://www.app.frizzar.com.br/p/losalves" target="_blank" rel="noopener">Assinar pela Frizzar ↗</a></p>
+      </section>
+
+      <!-- A CASA -->
+      <section class="sec casa" id="casa" aria-labelledby="cs-t">
+        <div class="casa-video">
+          <video id="loop" muted playsinline loop preload="none" poster="img/loop-poster.webp" aria-label="Bastidores da barbearia"><source src="img/loop.mp4" type="video/mp4" /></video>
+          <span class="rec" aria-hidden="true"><i></i>na cadeira</span>
+        </div>
+        <div class="casa-copy">
+          <p class="eyebrow"><span class="num">04</span> A experiência</p>
+          <h2 id="cs-t" class="words">Aqui, você não paga apenas por um corte, você vive a experiência Los’ Alves.</h2>
+          <ul class="pillars">
+            <li><svg viewBox="0 0 24 24"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" /><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 4c0 1.5 1 1.5 1 3M12 4c0 1.5 1 1.5 1 3" /></svg><b>Café</b><span>da casa, enquanto espera</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9 16.5a4 4 0 0 1 6 0" /><circle cx="12" cy="19.5" r="1" /></svg><b>Wi-Fi</b><span>pra não parar o dia</span></li>
+            <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10.5h18M7 15h4" /></svg><b>Pix e cartão</b><span>ou pagamento online</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- DONO -->
+      <section class="sec dono" aria-labelledby="dn-t">
+        <figure class="dono-photo">
+          <img src="img/dono.webp" alt="Guilherme Alves na frente da Los’ Alves" width="720" height="900" loading="lazy" />
+          <figure class="polaroid"><img src="img/placa.webp" alt="Placa Los’ Alves, fundado em 2018" width="720" height="900" loading="lazy" /><figcaption>desde 2018 ✂</figcaption></figure>
+        </figure>
+        <div class="dono-copy">
+          <p class="eyebrow"><span class="num">05</span> Quem está na cadeira</p>
+          <h2 id="dn-t">Guilherme <em>Alves.</em></h2>
+          <blockquote>“Dono de barbearia, barbeiro em operação e líder da minha equipe!”</blockquote>
+          <p class="dono-txt">Precisão nos detalhes, excelência no resultado. Esse é o padrão Los’ Alves.</p>
+          <a class="btn btn-ghost" href="https://www.instagram.com/guilhermelosalves/" target="_blank" rel="noopener">@guilhermelosalves ↗</a>
+        </div>
+      </section>
+
+      <!-- AVALIAÇÕES -->
+      <section class="sec reviews" aria-labelledby="rv-t">
+        <header class="sec-h center">
+          <p class="eyebrow"><span class="num">06</span> Quem senta, volta</p>
+          <h2 id="rv-t"><span class="score" id="score">10,0</span> <em>de nota.</em></h2>
+          <p class="sec-sub">123 avaliações no agendamento online.</p>
+          <a class="g-badge g-stars" href="https://www.google.com/maps/place/Los%E2%80%99+Alves+-+Barbearia/@-20.0431409,-44.1452765,17z/data=!3m1!4b1!4m6!3m5!1s0xa6c985fa811685:0x93b921e2d64de7a5!8m2!3d-20.0431409!4d-44.1452765!16s%2Fg%2F11gsbmpxwx" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google. Ver avaliações">
+            <svg class="g-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" stroke="none" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.7 14c-.2-.7-.4-1.3-.4-2s.1-1.4.4-2V7.1H2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" stroke="none" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 7.1L5.7 10c.9-2.7 3.4-4.6 6.3-4.6z"/></svg>
+            <span><b>5,0</b> <span class="stars5" aria-hidden="true">★★★★★</span><small>no Google · toque pra ver e avaliar</small></span>
+          </a>
+        </header>
+        <div class="rv-row" aria-label="Avaliações de clientes"><div class="rv-track" id="rv-track"></div></div>
+      </section>
+
+      <!-- VITRINE -->
+      <section class="sec" id="vitrine" aria-labelledby="vt-t">
+        <header class="sec-h">
+          <p class="eyebrow"><span class="num">07</span> Vitrine</p>
+          <h2 id="vt-t">O visual tá em dia. <em>Agora é só manter.</em></h2>
+        </header>
+        <div class="chips" id="chips" role="tablist" aria-label="Filtrar vitrine">
+          <button type="button" role="tab" class="chip" aria-selected="true" data-f="all">Tudo</button>
+          <button type="button" role="tab" class="chip" aria-selected="false" data-f="corte">Cortes</button>
+          <button type="button" role="tab" class="chip" aria-selected="false" data-f="cuidado">Cuidados</button>
+          <button type="button" role="tab" class="chip" aria-selected="false" data-f="casa">A casa</button>
+          <i class="chip-pill" aria-hidden="true"></i>
+        </div>
+        <div class="masonry" id="masonry"></div>
+        <p class="center"><a class="btn btn-ghost" href="https://www.instagram.com/barbearialosalves/" target="_blank" rel="noopener">Mais no @barbearialosalves ↗</a></p>
+      </section>
+
+      <!-- ONDE FICA -->
+      <section class="sec chegar" id="chegar" aria-labelledby="ch-t">
+        <header class="sec-h">
+          <p class="eyebrow"><span class="num">08</span> Onde fica</p>
+          <h2 id="ch-t">Sarzedo, <em>Liberdade.</em></h2>
+        </header>
+        <div class="chegar-grid">
+          <div class="card addr">
+            <p class="addr-l">Avenida Zumbi dos Palmares, 220<br />Liberdade · Sarzedo/MG</p>
+            <div class="addr-btns">
+              <a class="btn btn-y btn-sm" href="https://www.google.com/maps/place/Los%E2%80%99+Alves+-+Barbearia/@-20.0431409,-44.1452765,17z/data=!3m1!4b1!4m6!3m5!1s0xa6c985fa811685:0x93b921e2d64de7a5!8m2!3d-20.0431409!4d-44.1452765!16s%2Fg%2F11gsbmpxwx" target="_blank" rel="noopener">Maps</a>
+              <a class="btn btn-ghost btn-sm" href="https://waze.com/ul?ll=-20.0431409,-44.1452765&navigate=yes" target="_blank" rel="noopener">Waze</a>
+              <a class="btn btn-ghost btn-sm" href="tel:+5531990650717">Ligar</a>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy">Copiar</button>
+            </div>
+            <ul class="hours" id="hours"></ul>
+          </div>
+          <div class="map"><iframe title="Mapa da Los’ Alves" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-20.0431409,-44.1452765&z=17&hl=pt-BR&output=embed"></iframe></div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="final">
+        <img class="final-logo" src="img/logo.webp" alt="" width="896" height="696" loading="lazy" />
+        <h2>Venha para o <em>alto padrão.</em></h2>
+        <div class="ctas center">
+          <a class="btn btn-y" href="#agendar" data-go="agendar">Agendar horário</a>
+          <a class="btn btn-wa" href="https://wa.me/5531990650717" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p><b>Barbearia Los’ Alves</b> · desde 2018</p>
+      <p>Av. Zumbi dos Palmares, 220 · Liberdade · Sarzedo/MG · (31) 99065-0717</p>
+      <p class="foot-links"><a href="https://www.instagram.com/barbearialosalves/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.app.frizzar.com.br/p/losalves" target="_blank" rel="noopener">Frizzar</a></p>
+      <a class="linkclick" href="https://phlinkclick.shop/" target="_blank" rel="noopener">Feito com <strong>LINK CLICK</strong> · PH &amp; Cri.Criador <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+      <img id="lb-img" alt="" />
+      <div class="lb-bar"><p id="lb-cap"></p><button type="button" class="icon-btn" id="lb-close" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
